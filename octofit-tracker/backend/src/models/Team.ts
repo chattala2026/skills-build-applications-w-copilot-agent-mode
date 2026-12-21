@@ -1,8 +1,8 @@
 import { Schema, model } from 'mongoose';
 
 const teamSchema = new Schema({
-  name: { type: String, required: true },
-  mascot: { type: String, required: true },
+  name: { type: String, required: true, match: /\S/ },
+  mascot: { type: String, required: true, match: /\S/ },
   members: { type: [{ type: Schema.Types.ObjectId, ref: 'User' }], default: [] },
 });
 
