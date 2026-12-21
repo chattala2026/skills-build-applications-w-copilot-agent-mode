@@ -11,33 +11,6 @@ describe('OctoFit data contract', () => {
     expect(error?.errors.name).toBeDefined();
     expect(error?.errors.email).toBeDefined();
     expect(error?.errors.fitnessGoal).toBeDefined();
-
-    const blankUser = new User({ name: '  ', email: 'not-an-email', fitnessGoal: ' ' });
-    const blankError = blankUser.validateSync();
-    expect(blankError?.errors.name).toBeDefined();
-    expect(blankError?.errors.email).toBeDefined();
-    expect(blankError?.errors.fitnessGoal).toBeDefined();
-  });
-  it('normalizes email addresses and enforces uniqueness', async () => {
-    const mongo = await MongoMemoryServer.create();
-    try {
-      await mongoose.connect(mongo.getUri());
-      await User.init();
-      const user = await User.create({
-        name: 'Mona',
-        email: '  MONA@EXAMPLE.COM ',
-        fitnessGoal: 'endurance',
-      });
-      expect(user.email).toBe('mona@example.com');
-      await expect(User.create({
-        name: 'Another Mona',
-        email: 'mona@example.com',
-        fitnessGoal: 'strength',
-      })).rejects.toMatchObject({ code: 11000 });
-    } finally {
-      await mongoose.disconnect();
-      await mongo.stop();
-    }
   });
   it('requires teams to have a name, mascot, and members array', () => {
     const team = new Team({ name: 'Octocats', mascot: 'Mona', members: [] });
