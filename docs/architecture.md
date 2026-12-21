@@ -28,13 +28,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-- Presentation tier: Keep API access in the shared frontend client and rendering in React components. Each capability page handles loading, empty, and error states accessibly, as well as rendering returned data.
-- Logic tier: Keep route handlers thin and place validation and business operations in the backend service layer. Return deliberate 4xx responses for invalid input, malformed IDs, missing records, and unknown users; do not expose cast errors as 500 responses.
-- Data tier: Use Mongoose schemas to enforce required fields and relationships. Default team members to an empty array, and keep seed operations repeatable without deleting unrelated application data.
-- Activity tracking: Validate the request shape, positive minutes, activity type, and existing user/team IDs before writing. Store the referenced user and team, calculate points at one point per minute (matching the seeded records), and set the occurrence time when creating the activity.
-- Team management: Require a non-empty name, preserve the submitted name and mascot, and store member references as user IDs. Return members consistently from both creation and listing.
-- Leaderboard: Aggregate activity points by team, order totals from highest to lowest, include teams with no activity at zero points, and assign ranks starting at 1.
-- Workout suggestions: Find users by email, consider their recent activities and fitness goal, and return suggestions with a matching focus and an explanatory reason. Return 404 when no user matches.
+- Presentation tier decision: Keep API access in the shared frontend client and rendering in React components. Each capability page handles loading, empty, and error states accessibly, as well as rendering returned data.
+- Logic tier decision: Keep route handlers thin and place validation and business operations in the backend service layer. Return deliberate 4xx responses for invalid input, malformed IDs, missing records, and unknown users; do not expose cast errors as 500 responses.
+- Data tier decision: Use Mongoose schemas to enforce required fields and relationships. Default team members to an empty array, and keep seed operations repeatable without deleting unrelated application data.
+- Activity tracking approach: Validate the request shape, positive minutes, activity type, and existing user/team IDs before writing. Store the referenced user and team, calculate points at one point per minute (matching the seeded records), and set the occurrence time when creating the activity.
+- Team management approach: Require a non-empty name, preserve the submitted name and mascot, and store member references as user IDs. Return members consistently from both creation and listing.
+- Leaderboard approach: Aggregate activity points by team, order totals from highest to lowest, include teams with no activity at zero points, and assign ranks starting at 1.
+- Workout suggestions approach: Find users by email, consider their recent activities and fitness goal, and return suggestions with a matching focus and an explanatory reason. Return 404 when no user matches.
 
 ## Test plan
 
